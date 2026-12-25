@@ -1,51 +1,125 @@
-# Human heart atlas
+# Human Heart Atlas
 
-An interactive 3D human heart for teaching anatomy. It runs in the browser with no dependencies or build step (WebGL2 required).
+**An interactive three-dimensional atlas of cardiac anatomy for postgraduate cardiology teaching.**
 
-- Click any of 65 structures for its name, Latin term, description and clinical note
-- Solid cross-sections: four-, two- and three-chamber, short-axis, coronal, transverse
-- Coronary territories and AHA 17 segments
-- Cardiac cycle with ECG, pressure and volume curves
-- Ten-question quiz
+The atlas presents one adult human heart as 65 separately identifiable structures, including individual valve leaflets with their chordae tendineae, the papillary muscles, and the coronary arterial and venous trees. It links gross morphology to the planes, projections and segment models used in echocardiography, cardiac CT and MRI, and coronary angiography. It runs in a web browser and needs no installation.
 
-## Run it
+![Anterior view of the heart with automatic labels](docs/images/overview.jpg)
 
-```bash
-python3 -m http.server 8000
-```
+> **Educational use only.** The atlas is not a medical device. Do not use it for diagnosis, procedural planning or patient-specific decisions. The clinical text has not yet had independent specialist review.
 
-Then open http://localhost:8000.
+## Documentation
 
-## Files
+| Document | Purpose |
+|---|---|
+| [Introduction](docs/introduction.md) | Aims, intended readers, learning outcomes, and how to interpret the model |
+| [User guide](docs/user-guide.md) | Every control, imaging planes, teaching exercises, and troubleshooting |
 
-| File | Contents |
+## Intended readers
+
+- Cardiology trainees and candidates for postgraduate medical examinations
+- Trainees in cardiac surgery, radiology, anaesthesia and intensive care
+- Cardiac physiologists and sonographers
+- Faculty who teach cardiac anatomy and imaging
+
+It assumes a working knowledge of cardiac anatomy, the ECG and basic echocardiographic views.
+
+## Scope
+
+| Domain | Content |
+|---|---|
+| Morphology | Chambers, septum, great vessels, 11 valve leaflets and cusps, 5 papillary muscles |
+| Coronary circulation | 13 arterial groups to branch level and 9 venous groups |
+| Sectional anatomy | Four-, two- and three-chamber, short-axis, coronal and transverse planes, each adjustable by ±60 mm |
+| Angiographic orientation | RAO 30°, LAO 45° and LAO 45° with 25° cranial angulation |
+| Myocardial segmentation | AHA 17-segment model with a matching bullseye plot [2] |
+| Coronary territories | Nearest-artery map for the LAD, circumflex and right coronary arteries |
+| Cardiac cycle | Seven phases linked to ECG, left ventricular and aortic pressure, and left ventricular volume |
+| Conduction system | Schematic pathway from sinoatrial node to Purkinje fibres |
+| Self-assessment | Ten-question quiz on identification and naming |
+
+| Three-chamber section | AHA segments in short axis |
+|---|---|
+| ![Three-chamber section](docs/images/three-chamber.jpg) | ![Short-axis section coloured by AHA segment](docs/images/aha-short-axis.jpg) |
+
+## Reference dimensions of the model
+
+These values were measured on the mesh. They describe this one model and are not normal ranges. For reference values, use current chamber quantification guidelines [3].
+
+| Measurement | Value |
+|---|---|
+| Left ventricular cavity volume | 98 ml |
+| Right ventricular cavity volume | 117 ml |
+| Left atrial cavity volume | 52 ml |
+| Right atrial cavity volume | 85 ml |
+| Left ventricular long axis, endocardial apex to mitral annular centre | 76 mm |
+| Mid-ventricular wall thickness: septal / anterior / lateral / inferior | 8–10 / 9–10 / 9 / 10–11 mm |
+| Right ventricular free wall, mid level | 3 mm |
+| Coronary dominance | Right |
+| State represented | Diastole, with the mitral and tricuspid valves open |
+
+## Getting started
+
+1. Download the repository (**Code › Download ZIP**) and unzip it, or clone it.
+2. Open `index.html` in a current version of Chrome, Edge, Firefox or Safari.
+
+No server or installation is needed. WebGL2 is required. Without an internet connection the page uses standard system fonts.
+
+`human-heart.glb` contains the same anatomy as 63 named parts, for use in Blender, PowerPoint, Unity and other 3D software.
+
+## Methods
+
+1. **Source geometry.** Surface meshes come from BodyParts3D 4.0, a whole-body model of an adult male [1], obtained in a further simplified form from the [anatomy-atlas-data](https://huggingface.co/datasets/Inv998/anatomy-atlas-data) dataset.
+2. **Preparation.** Meshes were grouped into teaching structures, and long vessels were trimmed and capped.
+3. **Left ventricular axis.** The long axis was fitted to the centroids of serial cavity slices. The septal centre was set midway between the LAD and posterior descending arteries.
+4. **Segmentation.** AHA segments are assigned from position along the long axis and angle around it. The boundaries are geometric.
+5. **Coronary territories.** Each point in the ventricular wall takes the colour of its nearest artery. Right ventricular branches of the LAD are left out of this calculation. The map does not model perfusion or collaterals.
+6. **Cardiac cycle.** Wall thickening, long-axis shortening and leaflet movement are prescribed animations. Pressure and volume curves are typical adult values for 75 beats per minute.
+
+## Limitations
+
+- The atlas represents a single adult male heart. It does not show normal variation, and it includes no congenital or acquired disease.
+- The source meshes are simplified, so fine surface detail such as trabeculation is limited.
+- Each left ventricular papillary muscle serves one mitral leaflet in the source model. In life, the anterolateral and posteromedial muscles each serve both leaflets.
+- The conduction system, epicardial fat, wall motion and leaflet motion are schematic.
+- The pericardium, cardiac nerves, lymphatics, oesophagus and airways are not included.
+- Pulmonary cusp names follow the source model and differ from some textbooks.
+
+## Repository structure
+
+| Path | Contents |
 |---|---|
 | `index.html`, `style.css`, `app.js` | Page and interface |
 | `engine.js` | WebGL2 renderer |
-| `anatomy.js` | Names and teaching text |
+| `anatomy.js` | Structure names, Latin terms and teaching text |
 | `heart-data.js` | Packed geometry (generated) |
-| `human-heart.glb` | The model with 63 named parts, for Blender, PowerPoint or Unity |
+| `human-heart.glb` | Model for other 3D software |
+| `docs/` | Introduction, user guide and images |
 | `tools/` | Scripts that generate the geometry |
 
-## Rebuild the geometry
+<details>
+<summary>Rebuilding the geometry</summary>
 
-Needs Node and g++. Put `artery.lod0.glb`, `vein.lod0.glb` and `organ.lod0.glb` from the
-[anatomy-atlas-data](https://huggingface.co/datasets/Inv998/anatomy-atlas-data/tree/main/chunks) dataset in `tools/source/`, then:
+This needs Node.js and g++. Place `artery.lod0.glb`, `vein.lod0.glb` and `organ.lod0.glb` from the [source dataset](https://huggingface.co/datasets/Inv998/anatomy-atlas-data/tree/main/chunks) in `tools/source/`, then run:
 
 ```bash
 cd tools && mkdir -p build && g++ -O3 -march=native -pthread ao.cpp -o build/ao && node build.js && node glb.js
 ```
 
-## Limits
+</details>
 
-For teaching only. Not for diagnosis or surgical planning. The teaching text has not been independently reviewed by a clinician.
+## Corrections
 
-- One adult male heart, at rest in diastole, right-dominant.
-- The conduction system, fat colouring and wall and valve motion are schematic.
-- In the source model each left ventricular papillary muscle serves one mitral leaflet. In life each serves both.
-- The pericardium, nerves and lymphatics are not included.
+Corrections from clinicians and anatomists are welcome. Open an issue that names the structure, quotes the text concerned and gives a supporting reference. All teaching text is in `anatomy.js`.
 
-## Credit
+## Attribution and licence
 
-Geometry (`heart-data.js`, `human-heart.glb`): BodyParts3D 4.0, © The Database Center for Life Science, licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: regrouped, vessels trimmed, colours, distance fields and a schematic conduction system added.
+**Geometry** (`heart-data.js`, `human-heart.glb`): BodyParts3D, © The Database Center for Life Science, modified as described under Methods. The dataset used here states a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Some other distributions of BodyParts3D state CC BY-SA 2.1 Japan, which adds a share-alike condition. Check the current terms with the [source](https://lifesciencedb.jp/bp3d/) before redistributing the model.
+
+**Code and text:** no licence has been assigned yet.
+
+## References
+
+1. Mitsuhashi N, et al. BodyParts3D: 3D structure database for anatomical concepts. *Nucleic Acids Research*. 2009;37(Database issue):D782–D785.
+2. Cerqueira MD, et al. Standardized myocardial segmentation and nomenclature for tomographic imaging of the heart. *Circulation*. 2002;105(4):539–542.
+3. Lang RM, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. *Journal of the American Society of Echocardiography*. 2015;28(1):1–39.
