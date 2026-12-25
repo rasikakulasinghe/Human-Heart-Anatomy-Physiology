@@ -1,5 +1,5 @@
 const fs=require('fs');global.window={};require('../anatomy.js');const S=JSON.parse(fs.readFileSync('build/S.json')),by=new Map(window.HEART_ITEMS.map(x=>[x.k,x])),G=new Map(window.HEART_GROUPS);
-const g={asset:{version:'2.0',generator:'heart-atlas',copyright:'Geometry: BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0; regrouped and trimmed'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[]},B=[];let at=0;
+const g={asset:{version:'2.0',generator:'Interactive Human Heart',copyright:'Geometry: BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0; regrouped and trimmed'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[]},B=[];let at=0;
 const put=(b,t)=>{g.bufferViews.push({buffer:0,byteOffset:at,byteLength:b.length,target:t});B.push(b);at+=b.length;return g.bufferViews.length-1};const gi={};
 for(const [k,n] of G){gi[k]=g.nodes.length;g.scenes[0].nodes.push(gi[k]);g.nodes.push({name:n,children:[]})}
 for(const s of S){const it=by.get(s.k)||{n:'Ventricular walls',l:'Ventriculi cordis',g:'chambers',c:'#a63d36'};const P=new Float32Array(s.P.map((x,i)=>x-[.022,1.318,-.004][i%3])),n=P.length/3,N=new Float32Array(P.length),I=new Uint32Array(s.I);

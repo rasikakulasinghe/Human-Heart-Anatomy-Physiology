@@ -227,7 +227,7 @@ Each exercise takes about five to ten minutes. Attempt the question before openi
 
 - The bundle of His passes through the region of the membranous septum, below the commissure between the right and non-coronary cusps.
 - Calcium, a deep prosthesis or surgical sutures in this area can injure the conduction axis.
-- The conduction pathway in the atlas is schematic, so use it for the general relation only.
+- The conduction pathway in Interactive Human Heart is schematic, so use it for the general relation only.
 
 </details>
 

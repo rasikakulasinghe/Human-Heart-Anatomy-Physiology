@@ -47,7 +47,7 @@ window.HEART_ITEMS = [
     d:'The posterior aortic cusp. No coronary artery arises from its sinus. It faces the interatrial septum.',
     x:'The bundle of His passes close to the commissure between this cusp and the right cusp, which explains heart block after aortic valve replacement.'},
   {k:'pvl', g:'valves', c:'#8fc3cc', s:'semilunar', v:[40,45], p:5, n:'Pulmonary valve, left anterior cusp', l:'Valvula semilunaris valvae trunci pulmonalis',
-    d:'One of the three pulmonary cusps. Textbooks name these cusps differently; this atlas keeps the name used by its source model.',
+    d:'One of the three pulmonary cusps. Textbooks name these cusps differently; Interactive Human Heart keeps the name used by its source model.',
     x:'The pulmonary valve is the most anterior and highest of the four valves.'},
   {k:'pvr', g:'valves', c:'#79b2bd', s:'semilunar', v:[-40,45], p:5, n:'Pulmonary valve, right anterior cusp', l:'Valvula semilunaris valvae trunci pulmonalis',
     d:'One of the three pulmonary cusps, sitting above the muscular infundibulum rather than next to the tricuspid valve.',
