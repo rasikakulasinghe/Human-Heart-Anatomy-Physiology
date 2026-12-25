@@ -99,7 +99,7 @@ function count(k) { if (fly || dirty) E.render(); const m = E.idmap(), id = E.id
 function info(mark) {
   const it = mark || by.get(sel), el = $('info');
   if (quiz && !quiz.done) { el.hidden = true; return; } el.hidden = false;
-  if (!it) { el.innerHTML = '<h2>Click any part of the heart</h2><p>Drag to turn it, scroll or pinch to zoom. You see it as if facing the patient, so the patient’s left is on your right.</p><p class="x">The shape is one real adult heart from a scan-based atlas, with the valves, chordae and full coronary tree modelled separately.</p>'; return; }
+  if (!it) { el.innerHTML = '<h2>Click any part of the heart</h2><p>Drag to turn it, scroll or pinch to zoom. You see it as if facing the patient, so the patient’s left is on your right.</p><p class="x">The shape is one real adult heart from the scan-based BodyParts3D model, with the valves, chordae and full coronary tree modelled separately.</p>'; return; }
   el.innerHTML = `<h2>${esc(it.n)}</h2>${it.l ? `<i lang="la">${esc(it.l)}</i>` : ''}<p>${esc(it.d)}</p>${it.x ? `<p class="x">${esc(it.x)}</p>` : ''}` + (mark ? '' : `<div class="row"><button data-a="solo">Isolate</button><button data-a="ghost" aria-pressed="${!!S.ghost[it.k]}">Transparent</button><button data-a="hide">Hide</button></div>`);
 }
 $('info').onclick = e => {
