@@ -11,6 +11,8 @@ Developed by **Dr Rasika Kulasinghe**
 
 Interactive Human Heart presents one adult human heart as 65 separately identifiable structures, including individual valve leaflets with their chordae tendineae, the papillary muscles, and the coronary arterial and venous trees. It links gross morphology to the planes, projections and segment models used in echocardiography, cardiac CT and MRI, and coronary angiography. It runs in a web browser and needs no installation.
 
+**[Open Interactive Human Heart in your browser](https://rasikakulasinghe.github.io/Interactive-Human-Heart-Anatomy-Physiology-and-Pathology/)**
+
 ![Anterior view of the heart with automatic labels](docs/images/overview.jpg)
 
 > **Educational use only.** Interactive Human Heart is not a medical device. Do not use it for diagnosis, procedural planning or patient-specific decisions. The clinical text has not yet had independent specialist review.
@@ -68,12 +70,20 @@ These values were measured on the mesh. They describe this one model and are not
 
 ## Getting started
 
+**Online:** open the [live app](https://rasikakulasinghe.github.io/Interactive-Human-Heart-Anatomy-Physiology-and-Pathology/). The first load includes up to about 4 MB of heart geometry.
+
+**On your own computer:**
+
 1. Download the repository (**Code › Download ZIP**) and unzip it, or clone it.
 2. Open `index.html` in a current version of Chrome, Edge, Firefox or Safari.
 
 No server or installation is needed. WebGL2 is required. Without an internet connection the page uses standard system fonts.
 
 `human-heart.glb` contains the same anatomy as 63 named parts, for use in Blender, PowerPoint, Unity and other 3D software.
+
+### Publishing the site
+
+The app is a set of static files with no build step. GitHub Pages serves it from this repository, and a change merged into `main` updates the live site. To host it elsewhere, copy the repository's files to any web server. To publish a fork with GitHub Pages, follow GitHub's guide to [configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Methods
 
@@ -104,6 +114,7 @@ No server or installation is needed. WebGL2 is required. Without an internet con
 | `human-heart.glb` | Model for other 3D software |
 | `logo/`, `manifest.webmanifest` | Logo, icons and the settings for installing the page as an app |
 | `docs/` | Introduction, user guide and images |
+| `.github/` | Issue forms and the pull request template |
 | `tools/` | Scripts that generate the geometry |
 
 <details>
@@ -117,19 +128,29 @@ cd tools && mkdir -p build && g++ -O3 -march=native -pthread ao.cpp -o build/ao 
 
 </details>
 
-## Corrections
+## Help, corrections and contributions
 
-Corrections from clinicians and anatomists are welcome. Open an issue that names the structure, quotes the text concerned and gives a supporting reference. All teaching text is in `anatomy.js`.
+- **Using the app:** start with the [user guide](docs/user-guide.md), including its [troubleshooting](docs/user-guide.md#11-troubleshooting) section.
+- **Correcting the content:** clinicians and anatomists are welcome to open a [content correction](../../issues/new?template=content-correction.yml) with a supporting reference.
+- **Reporting a fault or suggesting an idea:** [choose an issue form](../../issues/new/choose).
+- **Contributing:** read the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+- **Security problems:** follow the [security policy](SECURITY.md).
+
+Issues are public, so never include patient information. This project cannot give advice about individual patients.
+
+## How to cite
+
+Use **Cite this repository** in the sidebar of the GitHub page, which reads [CITATION.cff](CITATION.cff). Give the date you accessed the app, and credit BodyParts3D as well if you reproduce the model.
 
 ## Attribution and licence
 
 **Developer:** Dr Rasika Kulasinghe. This credit covers the app, not the source heart geometry, which is credited separately below.
 
-**Geometry** (`heart-data.js`, `human-heart.glb`): BodyParts3D, © The Database Center for Life Science, modified as described under Methods. The dataset used here states a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Some other distributions of BodyParts3D state CC BY-SA 2.1 Japan, which adds a share-alike condition. Check the current terms with the [source](https://lifesciencedb.jp/bp3d/) before redistributing the model.
+**Geometry** (`heart-data.js`, `human-heart.glb`): BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), modified as described under Methods. This is the licence and credit given on the [official BodyParts3D licence page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) (last updated 27 February 2025), and the dataset used here states the same licence. Some older copies of BodyParts3D state CC BY-SA 2.1 Japan instead.
 
 **Logo** (`logo/`): original artwork made for this project. The lettering is set in Alegreya and Alegreya Sans, which are under the [SIL Open Font License](https://openfontlicense.org/).
 
-**Code and text:** no licence has been assigned yet.
+**Code and text:** no licence has been assigned yet, so the usual copyright rules apply. Please ask before reusing them.
 
 ## References
 
