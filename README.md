@@ -44,6 +44,7 @@ It assumes a working knowledge of cardiac anatomy, the ECG and basic echocardiog
 | Cardiac cycle | Seven phases linked to ECG, left ventricular and aortic pressure, and left ventricular volume |
 | Conduction system | Schematic pathway from sinoatrial node to Purkinje fibres |
 | Self-assessment | Ten-question quiz on identification and naming |
+| Display | Three colour profiles (Clinic teal, Reading-room graphite, Textbook plum), each in light and dark |
 
 | Three-chamber section | AHA segments in short axis |
 |---|---|
@@ -96,7 +97,7 @@ No server or installation is needed. WebGL2 is required. Without an internet con
 
 | Path | Contents |
 |---|---|
-| `index.html`, `style.css`, `app.js` | Page and interface |
+| `index.html`, `style.css`, `app.js`, `theme.js` | Page and interface. Colour profiles are in `style.css`; `theme.js` stores the choice |
 | `engine.js` | WebGL2 renderer |
 | `anatomy.js` | Structure names, Latin terms and teaching text |
 | `heart-data.js` | Packed geometry (generated) |

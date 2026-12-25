@@ -204,9 +204,9 @@ let ph = -1; function cursor() {
 }
 let cw = 340; function chart() {
   const el = $('chart'); cw = el.clientWidth || cw; const X = t => 8 + t / 800 * (cw - 16), path = (f, y0, y1, lo, hi) => { let d = ''; for (let t = 0; t <= 800; t += 4) d += (t ? 'L' : 'M') + X(t).toFixed(1) + ',' + (y1 - (f(t) - lo) / (hi - lo) * (y1 - y0)).toFixed(1); return d; };
-  let s = PH.slice(1, 7).map((p, i) => i % 2 ? '' : `<rect x="${X(p[0])}" y="0" width="${X(PH[i + 2][0]) - X(p[0])}" height="270" fill="#ffffff12"/>`).join('');
-  s += `<g fill="none" stroke-width="2.2" stroke-linejoin="round"><path d="${path(ecg, 8, 58, -.25, 1)}" stroke="#fff3ef"/><path d="${path(t => at(AOP, t), 84, 172, 0, 125)}" stroke="#ff9d8a"/><path d="${path(t => at(LVP, t), 84, 172, 0, 125)}" stroke="#ffd98a"/><path d="${path(t => at(VOL, t), 200, 256, 40, 125)}" stroke="#7fe6dc"/></g>`;
-  s += `<text x="${X(560)}" y="28">ECG</text><text x="${X(590)}" y="104">Aorta</text><text x="${X(610)}" y="164" style="fill:#ffd98a">Left ventricle</text><text x="${X(8)}" y="193" style="fill:#7fe6dc">Volume 120 → 50 ml</text><text x="${X(214)}" y="268" text-anchor="middle">S1</text><text x="${X(518)}" y="268" text-anchor="middle">S2</text><line id="cur" y1="0" y2="270" stroke="#fff" stroke-width="1.5"/>`;
+  let s = PH.slice(1, 7).map((p, i) => i % 2 ? '' : `<rect x="${X(p[0])}" y="0" width="${X(PH[i + 2][0]) - X(p[0])}" height="270"/>`).join('');
+  s += `<path d="${path(ecg, 8, 58, -.25, 1)}"/><path d="${path(t => at(AOP, t), 84, 172, 0, 125)}" class="aorta"/><path d="${path(t => at(LVP, t), 84, 172, 0, 125)}" class="lv"/><path d="${path(t => at(VOL, t), 200, 256, 40, 125)}" class="vol"/>`;
+  s += `<text x="${X(560)}" y="28">ECG</text><text x="${X(590)}" y="104" class="aorta">Aorta</text><text x="${X(610)}" y="164" class="lv">Left ventricle</text><text x="${X(8)}" y="193" class="vol">Volume 120 → 50 ml</text><text x="${X(214)}" y="268" text-anchor="middle">S1</text><text x="${X(518)}" y="268" text-anchor="middle">S2</text><line id="cur" y1="0" y2="270" stroke-width="1.5"/>`;
   el.innerHTML = s; cursor();
 }
 const scrub = e => { const r = $('chart').getBoundingClientRect(); play(false); tm = Math.max(0, Math.min(799, (e.clientX - r.left - 8) / (r.width - 16) * 800)); pose(); clearLabels(); bump(); };
@@ -249,7 +249,7 @@ const TABS = ['parts', 'cut', 'beat', 'quiz'];
 function show(t) { tab = t; for (const k of TABS) { $(k).hidden = k !== t; $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; } if (t !== 'quiz') stopQuiz(); if (t === 'beat') chart(); }
 for (const k of TABS) { $('t-' + k).onclick = () => show(k); $('t-' + k).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = TABS[(TABS.indexOf(k) + d + 4) % 4]; show(n); $('t-' + n).focus(); } }; }
 function theme() { const c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number); S.bg = c.slice(0, 3).map(v => v / 255); S.dark = c[0] < 128; touch(); }
-const themeMo = new MutationObserver(theme); themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+const themeMo = new MutationObserver(theme); themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-profile'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
 const sizeRo = new ResizeObserver(() => { clearLabels(); bump(); touch(); if (tab === 'beat') chart(); }); sizeRo.observe($('stage'));
 document.fonts?.ready.then(bump);
 function stepFly(dt) { if (!fly) return; fly.t = Math.min(1, fly.t + dt / 750); const u = fly.t, e = u * u * (3 - 2 * u), { a, b } = fly, m = k => a[k] + (b[k] - a[k]) * e; Object.assign(S.cam, { az: m('az'), el: m('el'), dist: m('dist'), pan: [m('px'), m('py')] }); if (fly.t >= 1) { fly = null; bump(); } touch(); }

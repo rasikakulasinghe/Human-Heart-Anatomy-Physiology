@@ -1,4 +1,10 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#190b0f);--ink:light-dark(#2a0c12,#f7e9e6);--line:light-dark(#2a0c1266,#f7e9e666);--chip:light-dark(#ffffffe8,#2b1218e8);--edge:light-dark(#d9c4c4,#5a2b34);--red:light-dark(#8f1a2a,#d8475a);--pan:light-dark(#5a0f1c,#36080f);--pan2:light-dark(#731828,#4b0f1a);--on:#fff3ef;--soft:#f0c9c2;--teal:#7fe6dc}
+/* Colour profiles. bg to on-acc: the area around the heart. pan to on-pacc: the side panel. aorta, lv, vol: chart lines.
+   The heart's own colours are in anatomy.js and do not change with the profile. Clinic teal is the default. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfc,#0f1718);--ink:light-dark(#14282a,#e2eae9);--edge:light-dark(#758887,#6c807f);--acc:light-dark(#07504f,#6cc9c0);--on-acc:light-dark(#ffffff,#06211f);--pan:light-dark(#ecf2f1,#172223);--pan2:light-dark(#ffffff,#213031);--on:light-dark(#14282a,#e2eae9);--soft:light-dark(#43585a,#a9b9b8);--link:light-dark(#07504f,#6cc9c0);--pedge:light-dark(#6f8382,#738786);--pacc:light-dark(#07504f,#6cc9c0);--on-pacc:light-dark(#ffffff,#06211f);--focus:light-dark(#7a4fb5,#c9a8f5);--aorta:light-dark(#96172a,#ff8f86);--lv:light-dark(#946300,#f2cd7c);--vol:light-dark(#6246a0,#b9a4f0);--line:color-mix(in srgb,var(--ink) 47%,transparent);--chip:color-mix(in srgb,var(--bg) 93%,transparent)}
+/* Reading-room graphite */
+:root[data-profile=graphite]{--bg:light-dark(#f0f0ef,#161718);--ink:light-dark(#222325,#e4e4e3);--edge:light-dark(#7f8183,#77797b);--acc:light-dark(#2b2c2e,#e4e4e3);--on-acc:light-dark(#ffffff,#161718);--pan:light-dark(#2b2c2e,#222325);--pan2:light-dark(#393b3e,#303235);--on:light-dark(#ececeb,#e4e4e3);--soft:light-dark(#bfc0c1,#b4b5b7);--link:light-dark(#c9bdf2,#c9bdf2);--pedge:light-dark(#8b8d90,#808285);--pacc:light-dark(#ececeb,#e4e4e3);--on-pacc:light-dark(#222325,#161718);--focus:light-dark(#8f78d8,#a08be3);--aorta:light-dark(#ff9d94,#ff9d94);--lv:light-dark(#f2d28a,#f2d28a);--vol:light-dark(#c9bdf2,#c9bdf2)}
+/* Textbook plum */
+:root[data-profile=plum]{--bg:light-dark(#fbf8f2,#1a1517);--ink:light-dark(#2d2328,#eee6dc);--edge:light-dark(#8f8178,#85777a);--acc:light-dark(#5e2b5c,#dcb0d6);--on-acc:light-dark(#ffffff,#2a1029);--pan:light-dark(#f0e8da,#272023);--pan2:light-dark(#fffdf8,#362c30);--on:light-dark(#2d2328,#eee6dc);--soft:light-dark(#5f5055,#c2b4b2);--link:light-dark(#5e2b5c,#dcb0d6);--pedge:light-dark(#857569,#8c7e80);--pacc:light-dark(#5e2b5c,#dcb0d6);--on-pacc:light-dark(#ffffff,#2a1029);--focus:light-dark(#0b7a75,#6cc9c0);--aorta:light-dark(#96172a,#ff8f86);--lv:light-dark(#8a5c00,#f2cd7c);--vol:light-dark(#2c6a68,#7fd0c8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -11,28 +17,38 @@ body{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,400px);backgr
 #labels{position:absolute;inset:0;pointer-events:none}
 #labels button{position:absolute;pointer-events:auto;min-height:0;padding:2px 4px;border:0;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--ink);font:500 15px/1.1 "Alegreya Sans",sans-serif;white-space:nowrap;border-radius:3px}
 #labels button.l{transform:translate(0,-50%);text-align:left}#labels button.r{transform:translate(-100%,-50%);text-align:right}
-#labels button:hover,#labels button.on{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+#labels button:hover,#labels button.on{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:4px;font-weight:500;font-size:15px;white-space:nowrap;transform:translate(14px,14px)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center;font:600 24px Alegreya,serif;background:var(--bg)}
 button,select,input{font:inherit;color:inherit}
 button{min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--edge);background:var(--chip);cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #14a098;outline-offset:1px}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .scroll{position:absolute;left:0;right:0;display:flex;gap:6px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;pointer-events:none}
 .scroll button{flex:none;pointer-events:auto}
 #scenes{top:0}#views{bottom:0}
-#stage button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-:root[data-theme=dark] #stage button[aria-pressed=true]{color:#1b060a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #stage button[aria-pressed=true]{color:#1b060a}}
+#stage button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 #views button{border-color:transparent;padding:6px 11px}
 #tools{position:absolute;right:16px;bottom:68px;display:flex;gap:6px}
 #zin,#zout{width:44px;padding:0;font-size:22px}
 #legend{background:var(--pan2);border-radius:6px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 #legend p{margin:0;display:flex;gap:8px;align-items:center}#legend i{width:14px;height:14px;border-radius:3px;flex:none}
 #legend svg{display:block;width:210px;height:210px;margin:0 auto 6px}
-aside{background:var(--pan);color:var(--on);overflow-y:auto;padding:20px 22px 28px;--edge:#ffffff3d;--chip:transparent;scrollbar-color:#ffffff44 transparent}
-aside a{color:var(--teal)}
+aside{background:var(--pan);color:var(--on);overflow-y:auto;padding:20px 22px 28px;--edge:var(--pedge);--chip:transparent;--rule:color-mix(in srgb,var(--on) 25%,transparent);scrollbar-color:var(--pedge) transparent}
+aside a{color:var(--link)}
 header{display:flex;align-items:center;gap:14px;margin:0 0 14px}header img{flex:none}
 h1{font:700 25px/1.08 Alegreya,Georgia,serif;margin:0;text-wrap:balance}h1 small{display:block;font:500 16px/1.25 "Alegreya Sans",sans-serif;color:var(--soft);margin-top:4px}
+#displaybtn{flex:none;align-self:flex-start;margin-left:auto;width:44px;padding:0;display:grid;place-content:center}#displaybtn[aria-expanded=true]{background:var(--pan2)}
+#display{background:var(--pan2);border-radius:6px;padding:10px 12px 12px;margin:0 0 14px}
+#display fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}#display legend{font-weight:700;padding:0 0 4px}
+#display .modes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+#display label{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--edge);border-radius:6px;cursor:pointer;line-height:1.15}
+#display .modes label{justify-content:center;text-align:center}
+#display input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#display label:hover{background:color-mix(in srgb,var(--on) 9%,transparent)}
+#display label:has(:checked){background:var(--pacc);border-color:var(--pacc);color:var(--on-pacc);font-weight:700}
+#display label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:1px}
+#display i{flex:none;width:44px;height:24px;border-radius:4px;border:1px solid var(--pedge)}
+#display .t i{background:linear-gradient(90deg,#fbfcfc 33%,#ecf2f1 33% 66%,#07504f 66%)}#display .g i{background:linear-gradient(90deg,#f0f0ef 33%,#8b8d90 33% 66%,#2b2c2e 66%)}#display .p i{background:linear-gradient(90deg,#fbf8f2 33%,#f0e8da 33% 66%,#5e2b5c 66%)}
 header .by{margin:3px 0 0;font-size:15px;line-height:1.25;color:var(--soft)}
 h2{font:600 25px/1.1 Alegreya,Georgia,serif;margin:0 0 2px;text-wrap:balance}
 aside p{margin:8px 0}
@@ -41,36 +57,40 @@ aside p{margin:8px 0}
 #info .x{background:var(--pan2);border-radius:6px;padding:9px 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1 1 auto}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-aside button:hover{background:#ffffff1a}
-aside button[aria-pressed=true],button.main{background:var(--on);color:#5a0f1c;border-color:var(--on)}
-aside button.main:hover{background:#fff}
-nav{position:sticky;top:-20px;z-index:2;display:grid;grid-template-columns:repeat(4,auto);background:var(--pan);margin:0 -22px 14px;padding:0 14px;border-bottom:1px solid #ffffff33}
+aside button:hover{background:color-mix(in srgb,var(--on) 9%,transparent)}
+aside button[aria-pressed=true],button.main{background:var(--pacc);color:var(--on-pacc);border-color:var(--pacc)}
+aside button.main:hover{background:color-mix(in srgb,var(--pacc) 88%,var(--on-pacc))}
+nav{position:sticky;top:-20px;z-index:2;display:grid;grid-template-columns:repeat(4,auto);background:var(--pan);margin:0 -22px 14px;padding:0 14px;border-bottom:1px solid var(--rule)}
 nav button{border:0;border-radius:0;padding:8px 6px;border-bottom:3px solid transparent}
-nav button[aria-selected=true]{border-color:var(--on);font-weight:700}
+nav button[aria-selected=true]{border-color:var(--link);font-weight:700}
 input[type=search],select{width:100%;min-height:44px;border-radius:6px;border:1px solid var(--edge);background:var(--pan2);padding:6px 12px;color:var(--on)}
-input::placeholder{color:var(--soft)}select option{background:#5a0f1c}
+input::placeholder{color:var(--soft)}select option{background:var(--pan2)}
 #q{flex:1 1 180px}#all{flex:0 0 auto}
 .pick{display:block;font-size:16px;margin:10px 0 14px}
-input[type=range]{width:100%;accent-color:var(--teal);height:32px}
+input[type=range]{width:100%;accent-color:var(--link);height:32px}
 label output{float:right;color:var(--soft)}
 #list h3{display:flex;align-items:center;font:700 17px "Alegreya Sans",sans-serif;margin:14px 0 2px;gap:8px}
 #list h3 span{flex:1}
 #list h3 button{min-height:36px;padding:2px 10px;font-size:15px;font-weight:400}
-#list div{display:flex;align-items:center;border-top:1px solid #ffffff1f}
+#list div{display:flex;align-items:center;border-top:1px solid color-mix(in srgb,var(--on) 15%,transparent)}
 #list div>button{border:0;text-align:left;flex:1;padding:6px 8px;line-height:1.2;border-radius:0}
-#list div.on{background:var(--pan2)}#list div.on>button{color:var(--teal);font-weight:700}
+#list div.on{background:var(--pan2)}#list div.on>button{color:var(--link);font-weight:700}
 #list input{appearance:none;width:20px;height:20px;margin:12px 4px;border-radius:4px;border:2px solid var(--c);background:none;flex:none;cursor:pointer}
 #list input:checked{background:var(--c);box-shadow:inset 0 0 0 2px var(--pan)}
 #list div>button.g{flex:0 0 auto;font-size:15px;color:var(--soft);padding:6px}
-#list div>button.g[aria-pressed=true]{background:none;color:var(--teal);text-decoration:underline}
+#list div>button.g[aria-pressed=true]{background:none;color:var(--link);text-decoration:underline}
 #chart{width:100%;height:270px;display:block;margin:10px 0;touch-action:none}
 #chart text{fill:var(--on);font-size:14px}
+#chart rect{fill:var(--on);opacity:.07}#chart path{fill:none;stroke:var(--on);stroke-width:2.2;stroke-linejoin:round}#cur{stroke:var(--on)}
+#chart path.aorta{stroke:var(--aorta)}#chart path.lv{stroke:var(--lv)}#chart path.vol{stroke:var(--vol)}
+#chart text.aorta{fill:var(--aorta)}#chart text.lv{fill:var(--lv)}#chart text.vol{fill:var(--vol)}
 #beat h2{min-height:28px}#phasenote{min-height:74px}
 .small{font-size:15px;color:var(--soft)}
 #quiz ol{padding-left:22px}#quiz .grid{grid-template-columns:1fr}
-#quiz button.good{background:#1f8a70;border-color:#1f8a70;color:#fff}#quiz button.bad{background:#2a0509;border-color:#ff9c8f}
-#quiz .bar{height:8px;border-radius:4px;background:#ffffff2b;overflow:hidden}#quiz .bar b{display:block;height:100%;background:var(--teal)}
-footer{margin-top:22px;border-top:1px solid #ffffff33;padding-top:8px;font-size:16px}
+#quiz button.good{background:var(--pacc);border-color:var(--pacc);color:var(--on-pacc)}#quiz button.good::before{content:"✓ "}
+#quiz button.bad{background:none;border:2px dashed var(--aorta)}#quiz button.bad::before{content:"✗ "}
+#quiz .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--on) 17%,transparent);overflow:hidden}#quiz .bar b{display:block;height:100%;background:var(--link)}
+footer{margin-top:22px;border-top:1px solid var(--rule);padding-top:8px;font-size:16px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}summary::before{content:"+";margin-right:8px;font-weight:700}details[open] summary::before{content:"–"}
 footer ul{padding-left:20px;margin:8px 0}
 @media(max-width:860px){
