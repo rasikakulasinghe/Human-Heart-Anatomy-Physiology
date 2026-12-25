@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Interactive Human Heart (Anatomy, Physiology and Pathology)</title>
-<meta name="claude:search" content="Interactive Human Heart (Anatomy, Physiology and Pathology): interactive 3D human heart built from the BodyParts3D scan-based model. Rotate the heart, click any of 65 structures to identify it, cut solid cross-sections such as four-chamber and short-axis, colour coronary territories and AHA 17 segments, watch the cardiac cycle with ECG and pressures, and take a quiz. White stage with a deep oxblood side panel. Also: cardiac anatomy viewer, medical education heart model.">
+<meta name="claude:search" content="Interactive Human Heart (Anatomy, Physiology and Pathology): interactive 3D human heart built from the BodyParts3D scan-based model. Rotate the heart, click any of 65 structures to identify it, cut solid cross-sections such as four-chamber and short-axis, colour coronary territories and AHA 17 segments, watch the cardiac cycle with ECG and pressures, and take a quiz. Three colour profiles (Clinic teal, Reading-room graphite, Textbook plum), each in light and dark. Also: cardiac anatomy viewer, medical education heart model.">
 <meta name="author" content="Dr Rasika Kulasinghe">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -12,7 +12,8 @@
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#5a0f1c">
+<meta name="theme-color" content="#ecf2f1">
+<script src="theme.js"></script>
 </head>
 <body>
 <main id="stage" aria-label="3D heart">
@@ -29,7 +30,18 @@
   <div id="views" class="scroll" role="group" aria-label="Viewpoint"></div>
 </main>
 <aside>
-  <header><img src="logo/mark-panel.svg" alt="" width="68" height="68"><div><h1>Interactive Human Heart <small>(Anatomy, Physiology and Pathology)</small></h1><p class="by">Developed by Dr Rasika Kulasinghe</p></div></header>
+  <header><img id="logo" src="logo/mark-light.svg" alt="" width="68" height="68"><div><h1>Interactive Human Heart <small>(Anatomy, Physiology and Pathology)</small></h1><p class="by">Developed by Dr Rasika Kulasinghe</p></div>
+    <button id="displaybtn" aria-expanded="false" aria-controls="display" aria-label="Colours and light or dark mode" title="Colours and light or dark mode"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></header>
+  <section id="display" aria-label="Display settings" hidden>
+    <fieldset><legend>Colours</legend>
+      <label class="t"><input type="radio" name="profile" value="teal"><i></i>Clinic teal</label>
+      <label class="g"><input type="radio" name="profile" value="graphite"><i></i>Reading-room graphite</label>
+      <label class="p"><input type="radio" name="profile" value="plum"><i></i>Textbook plum</label></fieldset>
+    <fieldset class="modes"><legend>Mode</legend>
+      <label><input type="radio" name="mode" value="light">Light</label>
+      <label><input type="radio" name="mode" value="dark">Dark</label>
+      <label><input type="radio" name="mode" value="auto">Match device</label></fieldset>
+  </section>
   <section id="info" aria-live="polite"></section>
   <nav role="tablist" aria-label="Tools">
     <button role="tab" id="t-parts" aria-controls="parts">Structures</button>

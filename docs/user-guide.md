@@ -35,6 +35,20 @@ Developed by **Dr Rasika Kulasinghe**
 
 On a phone or narrow window, the side panel sits below the heart.
 
+### Colours, light and dark
+
+Select the half-filled circle beside the title to open the display settings.
+
+<img src="images/display-settings.jpg" alt="Display settings: three colour profiles, and light, dark or match device" width="400">
+
+| Colours | Character |
+|---|---|
+| **Clinic teal** (default) | Pale, cool panel with a teal accent that matches the colour of a selected structure |
+| **Reading-room graphite** | Neutral greys, so the heart is the only strong colour. The side panel is dark in both modes. |
+| **Textbook plum** | Warm ivory paper with a plum accent |
+
+Each has a **Light** and a **Dark** mode. **Match device** follows your phone or computer, and is the setting until you choose another. Your choice is remembered in this browser only. The heart keeps its own colours in every profile, so anatomical colours always mean the same thing.
+
 ## 2. Moving the heart
 
 | Action | Mouse | Touch | Keyboard (click the heart first) |
