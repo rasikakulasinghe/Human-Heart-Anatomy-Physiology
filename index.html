@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Interactive Human Heart (Anatomy, Physiology and Pathology)</title>
 <meta name="claude:search" content="Interactive Human Heart (Anatomy, Physiology and Pathology): interactive 3D human heart built from the BodyParts3D scan-based model. Rotate the heart, click any of 65 structures to identify it, cut solid cross-sections such as four-chamber and short-axis, colour coronary territories and AHA 17 segments, watch the cardiac cycle with ECG and pressures, and take a quiz. White stage with a deep oxblood side panel. Also: cardiac anatomy viewer, medical education heart model.">
+<meta name="author" content="Dr Rasika Kulasinghe">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -28,7 +29,7 @@
   <div id="views" class="scroll" role="group" aria-label="Viewpoint"></div>
 </main>
 <aside>
-  <header><img src="logo/mark-panel.svg" alt="" width="68" height="68"><h1>Interactive Human Heart <small>(Anatomy, Physiology and Pathology)</small></h1></header>
+  <header><img src="logo/mark-panel.svg" alt="" width="68" height="68"><div><h1>Interactive Human Heart <small>(Anatomy, Physiology and Pathology)</small></h1><p class="by">Developed by Dr Rasika Kulasinghe</p></div></header>
   <section id="info" aria-live="polite"></section>
   <nav role="tablist" aria-label="Tools">
     <button role="tab" id="t-parts" aria-controls="parts">Structures</button>
@@ -64,6 +65,7 @@
   <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden></section>
   <footer>
     <details><summary>Accuracy, source and limits</summary>
+      <p>App developed by Dr Rasika Kulasinghe. The heart geometry is third-party work, credited below.</p>
       <p>Geometry comes from <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It is one adult male, based on MRI and refined by anatomists. Changes made here: vessels regrouped and trimmed, coronary territories and segments computed, colours added.</p>
       <ul>
         <li>The heart is at rest in diastole, so the mitral and tricuspid valves are open.</li>
