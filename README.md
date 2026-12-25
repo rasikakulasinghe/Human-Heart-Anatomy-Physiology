@@ -113,7 +113,8 @@ The app is a set of static files with no build step. GitHub Pages serves it from
 | `heart-data.js` | Packed geometry (generated) |
 | `human-heart.glb` | Model for other 3D software |
 | `logo/`, `manifest.webmanifest` | Logo, icons and the settings for installing the page as an app |
-| `docs/` | Introduction, user guide and images |
+| `docs/` | Introduction, user guide, content licence and images |
+| `LICENSE` | MIT licence for the code |
 | `.github/` | Issue forms and the pull request template |
 | `tools/` | Scripts that generate the geometry |
 
@@ -148,9 +149,11 @@ Use **Cite this repository** in the sidebar of the GitHub page, which reads [CIT
 
 **Geometry** (`heart-data.js`, `human-heart.glb`): BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), modified as described under Methods. This is the licence and credit given on the [official BodyParts3D licence page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) (last updated 27 February 2025), and the dataset used here states the same licence. Some older copies of BodyParts3D state CC BY-SA 2.1 Japan instead.
 
-**Logo** (`logo/`): original artwork made for this project. The lettering is set in Alegreya and Alegreya Sans, which are under the [SIL Open Font License](https://openfontlicense.org/).
+**Logo** (`logo/`): original artwork made for this project. The lettering is set in Alegreya and Alegreya Sans, which are under the [SIL Open Font License](https://openfontlicense.org/). The logo is not covered by the licences below, so please ask before reusing it.
 
-**Code and text:** no licence has been assigned yet, so the usual copyright rules apply. Please ask before reusing them.
+**Code:** [MIT](LICENSE).
+
+**Teaching text and documentation:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt them for non-commercial purposes, with credit and under the same licence. The [content licence page](docs/content-licence.md) sets out which licence covers which part, and gives a suggested credit.
 
 ## References
 
