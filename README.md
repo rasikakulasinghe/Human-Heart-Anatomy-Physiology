@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo/logo-dark.svg">
+  <img src="logo/logo-light.svg" alt="Interactive Human Heart logo: a four-chamber heart with an eye at its centre" height="110">
+</picture>
+
 # Interactive Human Heart (Anatomy, Physiology and Pathology)
 
 **An interactive three-dimensional model of the heart for postgraduate cardiology teaching.**
@@ -94,6 +99,7 @@ No server or installation is needed. WebGL2 is required. Without an internet con
 | `anatomy.js` | Structure names, Latin terms and teaching text |
 | `heart-data.js` | Packed geometry (generated) |
 | `human-heart.glb` | Model for other 3D software |
+| `logo/`, `manifest.webmanifest` | Logo, icons and the settings for installing the page as an app |
 | `docs/` | Introduction, user guide and images |
 | `tools/` | Scripts that generate the geometry |
 
@@ -115,6 +121,8 @@ Corrections from clinicians and anatomists are welcome. Open an issue that names
 ## Attribution and licence
 
 **Geometry** (`heart-data.js`, `human-heart.glb`): BodyParts3D, © The Database Center for Life Science, modified as described under Methods. The dataset used here states a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Some other distributions of BodyParts3D state CC BY-SA 2.1 Japan, which adds a share-alike condition. Check the current terms with the [source](https://lifesciencedb.jp/bp3d/) before redistributing the model.
+
+**Logo** (`logo/`): original artwork made for this project. The lettering is set in Alegreya and Alegreya Sans, which are under the [SIL Open Font License](https://openfontlicense.org/).
 
 **Code and text:** no licence has been assigned yet.
 
