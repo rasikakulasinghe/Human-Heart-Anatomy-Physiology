@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software in teaching or research, please cite it as below. Please also credit BodyParts3D for the heart geometry, as described in the README."
+type: software
+title: "Interactive Human Heart (Anatomy, Physiology and Pathology)"
+abstract: "A browser-based, interactive three-dimensional model of one adult human heart for medical education. For educational use only, not for clinical decision-making."
+authors:
+  - family-names: "Kulasinghe"
+    given-names: "Rasika"
+repository-code: "https://github.com/rasikakulasinghe/Interactive-Human-Heart-Anatomy-Physiology-and-Pathology"
+url: "https://rasikakulasinghe.github.io/Interactive-Human-Heart-Anatomy-Physiology-and-Pathology/"
+keywords:
+  - cardiac anatomy
+  - cardiac physiology
+  - medical education
+  - three-dimensional visualisation

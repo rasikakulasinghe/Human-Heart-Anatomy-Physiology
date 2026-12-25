@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guide
+    url: https://github.com/rasikakulasinghe/Interactive-Human-Heart-Anatomy-Physiology-and-Pathology/blob/main/docs/user-guide.md
+    about: How to use every control, with troubleshooting.

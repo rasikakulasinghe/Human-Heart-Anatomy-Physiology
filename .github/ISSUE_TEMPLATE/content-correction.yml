@@ -1,0 +1,46 @@
+name: Content correction
+description: Report an error in the anatomy, physiology or clinical text, or in the model itself.
+title: "Correction: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Do not include any patient information, or text or figures copied from a book.
+  - type: input
+    id: structure
+    attributes:
+      label: Structure or topic
+      placeholder: Right ventricle
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does the app or document say now?
+      description: Quote the wording, or describe what the model shows.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Supporting reference
+      description: Book, edition and page, or guideline, organisation and year. If you have none, write "needs expert review".
+    validations:
+      required: true
+  - type: dropdown
+    id: population
+    attributes:
+      label: Which patients does it apply to?
+      options:
+        - Not applicable
+        - Adult
+        - Paediatric
+        - Adult and paediatric
+    validations:
+      required: true
