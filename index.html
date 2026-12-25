@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Human heart atlas</title>
+<meta name="claude:search" content="Interactive 3D human heart anatomy atlas built from the BodyParts3D scan-based model. Rotate the heart, click any of 65 structures to identify it, cut solid cross-sections such as four-chamber and short-axis, colour coronary territories and AHA 17 segments, watch the cardiac cycle with ECG and pressures, and take a quiz. White stage with a deep oxblood side panel. Also: cardiac anatomy viewer, medical education heart model.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="3D heart">
+  <canvas id="gl" tabindex="0" aria-label="3D heart. Drag to rotate, scroll or pinch to zoom, click a structure to identify it. Arrow keys rotate, plus and minus zoom."></canvas>
+  <svg id="leads" aria-hidden="true"></svg>
+  <div id="labels"></div>
+  <div id="tip" hidden></div>
+  <p id="wait">Building the heart from its scan data…</p>
+  <div id="scenes" class="scroll" role="group" aria-label="What to show"></div>
+  <div id="tools" role="group" aria-label="View tools">
+    <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+    <button id="lab" aria-pressed="true">Labels</button><button id="play2" aria-pressed="false">Beat</button>
+  </div>
+  <div id="views" class="scroll" role="group" aria-label="Viewpoint"></div>
+</main>
+<aside>
+  <h1>Human heart atlas</h1>
+  <section id="info" aria-live="polite"></section>
+  <nav role="tablist" aria-label="Tools">
+    <button role="tab" id="t-parts" aria-controls="parts">Structures</button>
+    <button role="tab" id="t-cut" aria-controls="cut">Sections</button>
+    <button role="tab" id="t-beat" aria-controls="beat">Heartbeat</button>
+    <button role="tab" id="t-quiz" aria-controls="quiz">Quiz</button>
+  </nav>
+  <section id="parts" role="tabpanel" aria-labelledby="t-parts">
+    <div class="row"><input id="q" type="search" placeholder="Search 65 structures" aria-label="Search structures" autocomplete="off"><button id="all">Show all</button></div>
+    <label class="pick" for="paint">Colour the ventricles by
+      <select id="paint"><option value="0">Natural tissue</option><option value="1">Coronary territory</option><option value="2">AHA 17 segments</option></select></label>
+    <div id="legend" hidden></div>
+    <div id="list"></div>
+  </section>
+  <section id="cut" role="tabpanel" aria-labelledby="t-cut" hidden>
+    <p>Cut the heart along a standard imaging plane. Everything you can see is solid, so wall thickness is true to the model.</p>
+    <div id="planes" class="grid"></div>
+    <div id="cutctl" hidden>
+      <label for="off">Move the plane <output id="offv"></output></label><input id="off" type="range" min="-60" max="60" value="0">
+      <div class="row"><button id="flip">Look from the other side</button><button id="nocut">Remove the cut</button></div>
+      <p id="cutnote"></p>
+    </div>
+  </section>
+  <section id="beat" role="tabpanel" aria-labelledby="t-beat" hidden>
+    <div class="row"><button id="play" class="main">Play</button><button id="rest">Reset to rest</button></div>
+    <h2 id="phase"></h2><p id="phasenote"></p>
+    <svg id="chart" role="img" aria-label="ECG, left ventricular and aortic pressure, and left ventricular volume over one heartbeat"></svg>
+    <label for="time">Step through one beat</label><input id="time" type="range" min="0" max="799" value="0">
+    <label for="rate">Heart rate <output id="ratev">75 per minute</output></label><input id="rate" type="range" min="20" max="140" value="50">
+    <div class="grid"><button data-look="ch4">Watch in four-chamber</button><button data-look="sax">Watch in short axis</button><button data-look="top">Watch the valves</button><button data-look="conduction">Watch conduction</button></div>
+    <p class="small">Curves are typical adult values at 75 beats per minute. Wall and valve motion is a teaching animation applied to a still model, not measured motion.</p>
+  </section>
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden></section>
+  <footer>
+    <details><summary>Accuracy, source and limits</summary>
+      <p>Geometry comes from <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It is one adult male, based on MRI and refined by anatomists. Changes made here: vessels regrouped and trimmed, coronary territories and segments computed, colours added.</p>
+      <ul>
+        <li>The heart is at rest in diastole, so the mitral and tricuspid valves are open.</li>
+        <li>The conduction system and fat colouring are schematic.</li>
+        <li>Coronary territories show the nearest artery in this one heart. Real territories vary.</li>
+        <li>In the left ventricle, each papillary muscle serves one mitral leaflet. In life each serves both.</li>
+        <li>The pericardium, nerves and lymphatics are not included.</li>
+      </ul>
+      <p>For teaching only. Not for diagnosis or surgical planning. The text has not been reviewed by an independent clinician.</p>
+    </details>
+  </footer>
+</aside>
+<script src="anatomy.js"></script>
+<script src="heart-data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

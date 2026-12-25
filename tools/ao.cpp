@@ -1,0 +1,16 @@
+// stdin-free: ao in.bin out.bin | computes vertex AO + distance fields
+#include <bits/stdc++.h>
+using namespace std;struct V{float x,y,z;V operator-(V o)const{return{x-o.x,y-o.y,z-o.z};}V operator+(V o)const{return{x+o.x,y+o.y,z+o.z};}V operator*(float s)const{return{x*s,y*s,z*s};}};
+static float dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}static V cr(V a,V b){return{a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}static V nrm(V a){float l=sqrt(dot(a,a));return l>0?a*(1/l):V{0,1,0};}
+struct T{V a,b,c;};struct N{V lo,hi;int l,r,s,e;};vector<T>t;vector<N>n;
+int build(int s,int e){N q;q.lo={9e9,9e9,9e9};q.hi={-9e9,-9e9,-9e9};for(int i=s;i<e;i++)for(V v:{t[i].a,t[i].b,t[i].c}){q.lo={min(q.lo.x,v.x),min(q.lo.y,v.y),min(q.lo.z,v.z)};q.hi={max(q.hi.x,v.x),max(q.hi.y,v.y),max(q.hi.z,v.z)};}
+ q.s=s;q.e=e;q.l=q.r=-1;int id=n.size();n.push_back(q);if(e-s>6){V d=q.hi-q.lo;int ax=d.x>d.y?(d.x>d.z?0:2):(d.y>d.z?1:2);auto k=[&](const T&w){const float*A=&w.a.x,*B=&w.b.x,*C=&w.c.x;return A[ax]+B[ax]+C[ax];};int m=(s+e)/2;nth_element(t.begin()+s,t.begin()+m,t.begin()+e,[&](const T&x,const T&y){return k(x)<k(y);});int l=build(s,m),r=build(m,e);n[id].l=l;n[id].r=r;}return id;}
+float hit(V o,V d,float mx){int st[64],sp=0;st[sp++]=0;V iv={1/d.x,1/d.y,1/d.z};while(sp){N&q=n[st[--sp]];float a=(q.lo.x-o.x)*iv.x,b=(q.hi.x-o.x)*iv.x,c=(q.lo.y-o.y)*iv.y,e=(q.hi.y-o.y)*iv.y,f=(q.lo.z-o.z)*iv.z,g=(q.hi.z-o.z)*iv.z;float t0=max({min(a,b),min(c,e),min(f,g),0.f}),t1=min({max(a,b),max(c,e),max(f,g),mx});if(t0>t1)continue;
+ if(q.l<0){for(int i=q.s;i<q.e;i++){V u=t[i].b-t[i].a,v=t[i].c-t[i].a,p=cr(d,v);float D=dot(u,p);if(fabs(D)<1e-14)continue;V w=o-t[i].a;float x=dot(w,p)/D;if(x<0||x>1)continue;V z=cr(w,u);float y=dot(d,z)/D;if(y<0||x+y>1)continue;float h=dot(v,z)/D;if(h>0&&h<mx)mx=h;}}else{st[sp++]=q.l;st[sp++]=q.r;}}return mx;}
+int main(int c,char**v){ifstream f(v[1],ios::binary);auto I=[&]{int x;f.read((char*)&x,4);return x;};int nt=I(),nv=I(),ns=I();t.resize(nt);f.read((char*)t.data(),nt*36);vector<V>p(nv),nn(nv);f.read((char*)p.data(),nv*12);f.read((char*)nn.data(),nv*12);
+ vector<vector<V>>S(ns);for(auto&s:S){int k=I();s.resize(k);f.read((char*)s.data(),k*12);}int g[3]={I(),I(),I()};float o[4];f.read((char*)o,16);build(0,nt);
+ vector<uint8_t>A(nv);const float R=.018;
+ auto work=[&](int k,int K){for(int i=k;i<nv;i+=K){V m=nrm(nn[i]),a=nrm(cr(m,fabs(m.x)<.8?V{1,0,0}:V{0,1,0})),b=cr(m,a);float s=0;const int Q=96;for(int j=0;j<Q;j++){float u=(j+.5f)/Q,ph=j*2.399963f+i*1.7f,r=sqrt(u),z=sqrt(1-u);V d=a*(r*cos(ph))+b*(r*sin(ph))+m*z;float h=hit(p[i]+m*.00025f,d,R);s+=h/R;}A[i]=255*min(1.f,s/Q);}};
+ int K=max(1u,thread::hardware_concurrency());vector<thread>th;for(int k=0;k<K;k++)th.emplace_back(work,k,K);for(auto&x:th)x.join();
+ vector<uint8_t>D((size_t)g[0]*g[1]*g[2]*ns);th.clear();for(int k=0;k<K;k++)th.emplace_back([&,k]{for(int z=k;z<g[2];z+=K)for(int y=0;y<g[1];y++)for(int x=0;x<g[0];x++){V q={o[0]+x*o[3],o[1]+y*o[3],o[2]+z*o[3]};for(int s=0;s<ns;s++){float m=9;for(V&w:S[s]){V e=w-q;m=min(m,dot(e,e));}D[(((size_t)z*g[1]+y)*g[0]+x)*ns+s]=min(255.f,sqrt(m)*5000.f);}}});for(auto&x:th)x.join();
+ ofstream w(v[2],ios::binary);w.write((char*)A.data(),nv);w.write((char*)D.data(),D.size());}
