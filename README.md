@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="logo/logo-dark.svg">
-  <img src="logo/logo-light.svg" alt="Interactive Human Heart logo: a four-chamber heart with an eye at its centre" height="110">
+  <img src="logo/logo-light.svg" alt="Interactive Human Heart logo: the heart from the front, circled by a thin ECG trace" height="110">
 </picture>
 
 # Interactive Human Heart (Anatomy, Physiology and Pathology)
