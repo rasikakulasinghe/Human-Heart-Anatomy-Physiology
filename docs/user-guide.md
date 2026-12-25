@@ -7,6 +7,8 @@
 
 [README](../README.md) · [Introduction](introduction.md) · **User guide**
 
+Developed by **Dr Rasika Kulasinghe**
+
 - [1. The screen](#1-the-screen)
 - [2. Moving the heart](#2-moving-the-heart)
 - [3. Identifying structures](#3-identifying-structures)

@@ -7,6 +7,8 @@
 
 **An interactive three-dimensional model of the heart for postgraduate cardiology teaching.**
 
+Developed by **Dr Rasika Kulasinghe**
+
 Interactive Human Heart presents one adult human heart as 65 separately identifiable structures, including individual valve leaflets with their chordae tendineae, the papillary muscles, and the coronary arterial and venous trees. It links gross morphology to the planes, projections and segment models used in echocardiography, cardiac CT and MRI, and coronary angiography. It runs in a web browser and needs no installation.
 
 ![Anterior view of the heart with automatic labels](docs/images/overview.jpg)
@@ -119,6 +121,8 @@ cd tools && mkdir -p build && g++ -O3 -march=native -pthread ao.cpp -o build/ao 
 Corrections from clinicians and anatomists are welcome. Open an issue that names the structure, quotes the text concerned and gives a supporting reference. All teaching text is in `anatomy.js`.
 
 ## Attribution and licence
+
+**Developer:** Dr Rasika Kulasinghe. This credit covers the app, not the source heart geometry, which is credited separately below.
 
 **Geometry** (`heart-data.js`, `human-heart.glb`): BodyParts3D, © The Database Center for Life Science, modified as described under Methods. The dataset used here states a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Some other distributions of BodyParts3D state CC BY-SA 2.1 Japan, which adds a share-alike condition. Check the current terms with the [source](https://lifesciencedb.jp/bp3d/) before redistributing the model.
 
