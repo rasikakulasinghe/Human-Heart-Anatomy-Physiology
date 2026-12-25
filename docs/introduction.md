@@ -1,8 +1,8 @@
-# Human-Heart-Anatomy-Physiology: introduction
+# Interactive Human Heart (Anatomy, Physiology and Pathology): introduction
 
 [README](../README.md) · **Introduction** · [User guide](user-guide.md)
 
-## Why Human-Heart-Anatomy-Physiology exists
+## Why Interactive Human Heart exists
 
 Cardiac imaging and intervention depend on mental reconstruction. The operator sees a slice, a silhouette or a lumen, and has to infer the three-dimensional heart around it. Textbook plates show structures from a few fixed directions, and rarely in the planes used in practice.
 
@@ -29,6 +29,8 @@ After working through the atlas and the exercises in the user guide, a trainee s
 The geometry comes from BodyParts3D, an anatomical atlas of one adult male. The heart is at rest in diastole: the mitral and tricuspid valves are open and the aortic and pulmonary valves are closed. Coronary circulation is right-dominant.
 
 The view is always that of an observer facing the patient, unless you turn the model. In the anterior view, the patient's left is on the right of the screen.
+
+Models of congenital and acquired disease are not included yet. For now, pathology appears only in the short clinical notes on individual structures and in the teaching exercises.
 
 ## How far to trust each element
 
