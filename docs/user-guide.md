@@ -1,4 +1,4 @@
-# User guide
+# Human-Heart-Anatomy-Physiology: user guide
 
 [README](../README.md) · [Introduction](introduction.md) · **User guide**
 
