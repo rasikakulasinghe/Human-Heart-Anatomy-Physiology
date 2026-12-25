@@ -1,4 +1,4 @@
-# Human Heart Atlas
+# Human-Heart-Anatomy-Physiology
 
 **An interactive three-dimensional atlas of cardiac anatomy for postgraduate cardiology teaching.**
 

@@ -1,8 +1,8 @@
-# Introduction
+# Human-Heart-Anatomy-Physiology: introduction
 
 [README](../README.md) · **Introduction** · [User guide](user-guide.md)
 
-## Why this atlas exists
+## Why Human-Heart-Anatomy-Physiology exists
 
 Cardiac imaging and intervention depend on mental reconstruction. The operator sees a slice, a silhouette or a lumen, and has to infer the three-dimensional heart around it. Textbook plates show structures from a few fixed directions, and rarely in the planes used in practice.
 
