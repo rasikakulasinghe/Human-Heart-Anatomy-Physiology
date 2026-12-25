@@ -1,4 +1,5 @@
 // Names, Latin terms (Terminologia Anatomica style), teaching text.
+// Teaching text: CC BY-NC-SA 4.0, © 2026 Dr Rasika Kulasinghe. See docs/content-licence.md.
 // k: mesh key, or a region of the ventricular wall mesh (lv, rv, ivs). s: scene used to reveal it. v: [azimuth, elevation] in degrees.
 window.HEART_GROUPS = [
   ['chambers', 'Chambers and septum'], ['valves', 'Valves'], ['papillary', 'Papillary muscles'],
