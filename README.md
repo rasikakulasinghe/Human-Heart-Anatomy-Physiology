@@ -1,4 +1,4 @@
-# Human-Heart-Anatomy-Physiology
+# Interactive Human Heart (Anatomy, Physiology and Pathology)
 
 **An interactive three-dimensional atlas of cardiac anatomy for postgraduate cardiology teaching.**
 
@@ -78,7 +78,7 @@ No server or installation is needed. WebGL2 is required. Without an internet con
 
 ## Limitations
 
-- The atlas represents a single adult male heart. It does not show normal variation, and it includes no congenital or acquired disease.
+- The atlas represents a single adult male heart. It does not show normal variation, and it includes no congenital or acquired disease yet. For now, pathology appears only in the short clinical notes on individual structures and in the teaching exercises.
 - The source meshes are simplified, so fine surface detail such as trabeculation is limited.
 - Each left ventricular papillary muscle serves one mitral leaflet in the source model. In life, the anterolateral and posteromedial muscles each serve both leaflets.
 - The conduction system, epicardial fat, wall motion and leaflet motion are schematic.

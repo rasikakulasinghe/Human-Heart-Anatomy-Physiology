@@ -1,4 +1,4 @@
-# Human-Heart-Anatomy-Physiology: user guide
+# Interactive Human Heart (Anatomy, Physiology and Pathology): user guide
 
 [README](../README.md) · [Introduction](introduction.md) · **User guide**
 
