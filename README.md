@@ -81,6 +81,10 @@ No server or installation is needed. WebGL2 is required. Without an internet con
 
 `human-heart.glb` contains the same anatomy as 63 named parts, for use in Blender, PowerPoint, Unity and other 3D software.
 
+### Releases
+
+Numbered versions are on the [releases page](../../releases), with notes on what each one contains and its known limits. The first is v0.1.0. The live app follows `main`, so it can be newer than the latest release.
+
 ### Publishing the site
 
 The app is a set of static files with no build step. GitHub Pages serves it from this repository, and a change merged into `main` updates the live site. To host it elsewhere, copy the repository's files to any web server. To publish a fork with GitHub Pages, follow GitHub's guide to [configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
@@ -141,7 +145,7 @@ Issues are public, so never include patient information. This project cannot giv
 
 ## How to cite
 
-Use **Cite this repository** in the sidebar of the GitHub page, which reads [CITATION.cff](CITATION.cff). Give the date you accessed the app, and credit BodyParts3D as well if you reproduce the model.
+Use **Cite this repository** in the sidebar of the GitHub page, which reads [CITATION.cff](CITATION.cff). Give the version and the date you accessed the app, and credit BodyParts3D as well if you reproduce the model.
 
 ## Attribution and licence
 
