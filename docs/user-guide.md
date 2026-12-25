@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../logo/logo-dark.svg">
+  <img src="../logo/logo-light.svg" alt="Interactive Human Heart logo: the heart from the front, circled by a thin ECG trace" height="80">
+</picture>
+
 # Interactive Human Heart (Anatomy, Physiology and Pathology): user guide
 
 [README](../README.md) · [Introduction](introduction.md) · **User guide**

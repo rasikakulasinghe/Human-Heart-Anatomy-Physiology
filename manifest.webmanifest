@@ -1,0 +1,29 @@
+{
+  "name": "Interactive Human Heart (Anatomy, Physiology and Pathology)",
+  "short_name": "Human Heart",
+  "description": "Interactive 3D human heart for medical education. Not for clinical decision-making.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5a0f1c",
+  "theme_color": "#5a0f1c",
+  "icons": [
+    {
+      "src": "logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
